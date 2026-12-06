@@ -68,8 +68,16 @@
       color: #fff;
     }
     .btn-primary:hover { filter: brightness(1.1); color: #fff; }
-    .viewer-container { position: relative; flex: 1; background: #fff; }
+    .viewer-container { position: relative; flex: 1; min-height: 0; background: #fff; }
     iframe { width: 100%; height: 100%; border: none; display: block; }
+    @media (max-width: 680px) {
+      .toolbar { padding: 8px 10px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-title { font-size: 13px; }
+      .brand-sub { display: none; }
+      .action-group { gap: 6px; width: 100%; }
+      .btn-action { padding: 5px 9px; font-size: 11.5px; }
+    }
     .loading-overlay {
       position: absolute;
       inset: 0;

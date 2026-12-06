@@ -6822,6 +6822,17 @@ E-mail: Liao.Howard@gmail.com`;
       btn.classList.toggle('active', btn.getAttribute('data-tab') === tabKey);
     });
     window.scrollTo(0, 0);
+    if (tabKey === 'proposal') {
+      const pingHaas = () => {
+        document.querySelectorAll('.haas-live-frame').forEach(f => {
+          try { f.contentWindow && f.contentWindow.postMessage({ type: 'haas-request-height' }, '*'); } catch (e) {}
+        });
+      };
+      requestAnimationFrame(pingHaas);
+      setTimeout(pingHaas, 200);
+      setTimeout(pingHaas, 700);
+      setTimeout(pingHaas, 1400);
+    }
   }
   window.switchTab = switchTab;
 
@@ -8395,9 +8406,8 @@ E-mail: Liao.Howard@gmail.com`;
               </div>
             </div>
             <div style="background:#ffffff; border-radius:12px; overflow:hidden; border:1px solid rgba(148,163,184,0.28);">
-              <iframe class="haas-live-frame" src="assets/drawio/haas_live_flow.html?embed=1" title="Howard AI Architecture Stack (HAAS) Live Flowing Architecture" loading="lazy" style="width:100%; height:1180px; border:none; display:block; background:#ffffff;"></iframe>
+              <iframe class="haas-live-frame" src="assets/drawio/haas_live_flow.html?embed=1" title="Howard AI Architecture Stack (HAAS) Live Flowing Architecture" style="width:100%;height:680px;border:none;display:block;background:#ffffff;"></iframe>
             </div>
-            <script>if(!window.__haasResizeBound){window.__haasResizeBound=true;window.addEventListener('message',function(e){if(e.data&&e.data.type==='haas-resize'&&e.data.height){document.querySelectorAll('.haas-live-frame').forEach(function(f){f.style.height=e.data.height+'px';});}});}</script>
           </div>
 
           <!-- Enterprise ROI & Strategic Value Bento -->
@@ -9812,6 +9822,28 @@ E-mail: Liao.Howard@gmail.com`;
     if (container) container.innerHTML = renderSourcesCards(filtered);
   };
 
+
+  // ==========================================
+  // HAAS Live Flow Embedded Iframe Auto-Resize
+  // ==========================================
+  if (!window.__haasResizeBound) {
+    window.__haasResizeBound = true;
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'haas-resize' && e.data.height) {
+        const h = Math.ceil(Number(e.data.height));
+        if (h > 150) {
+          document.querySelectorAll('.haas-live-frame').forEach((f) => {
+            if (!e.source || f.contentWindow === e.source) f.style.height = h + 'px';
+          });
+        }
+      }
+    });
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.haas-live-frame').forEach((f) => {
+        try { f.contentWindow && f.contentWindow.postMessage({ type: 'haas-request-height' }, '*'); } catch (err) {}
+      });
+    });
+  }
 
   // ==========================================
   // PWA Service Worker Registration
