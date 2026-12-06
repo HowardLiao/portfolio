@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Howard AI Architecture Stack (HAAS) — Draw.io 互動向量檢視器</title>
+  <style>
+    :root {
+      --bg-dark: #0B1120;
+      --bg-card: #1E293B;
+      --accent-blue: #38BDF8;
+      --accent-amber: #F59E0B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border-color);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+    .action-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+    }
+    .btn-action:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.1); color: #fff; }
+    .viewer-container { position: relative; flex: 1; background: #fff; }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+    .loading-overlay.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(56, 189, 248, 0.2);
+      border-top-color: var(--accent-blue);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="brand">
+      <div class="brand-badge">HAAS · DRAW.IO</div>
+      <div>
+        <div class="brand-title">Howard AI Architecture Stack (HAAS)</div>
+        <div class="brand-sub">Zero-Trust Enterprise Browser · MCP Browser Sandbox · Output DLP &amp; Cross-Cutting Governance</div>
+      </div>
+    </div>
+    <div class="action-group">
+      <a href="../../index.html" class="btn-action">← 返回作品集</a>
+      <a id="btn-open-edit" href="https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FHowardLiao%2Fportfolio%2Fmain%2Fassets%2Fdrawio%2FHoward_AI_Architecture_Stack.drawio" target="_blank" rel="noopener" class="btn-action btn-primary">🚀 在 diagrams.net 編輯</a>
+      <a href="Howard_AI_Architecture_Stack.drawio" download="Howard_AI_Architecture_Stack.drawio" class="btn-action">📥 下載 .drawio</a>
+      <a href="Howard_AI_Architecture_Stack.png" download="Howard_AI_Architecture_Stack.png" class="btn-action">🖼️ 下載 PNG</a>
+    </div>
+  </div>
+  <div class="viewer-container">
+    <div id="loader" class="loading-overlay">
+      <div class="spinner"></div>
+      <div style="font-size:13px; color:var(--text-muted);">正在載入 Draw.io 官方向量渲染引擎...</div>
+    </div>
+    <iframe id="diagram-frame" src="about:blank"></iframe>
+  </div>
+  <script>
+    const RAW_URL = "https://raw.githubusercontent.com/HowardLiao/portfolio/main/assets/drawio/Howard_AI_Architecture_Stack.drawio";
+    window.addEventListener("DOMContentLoaded", async () => {
+      const loader = document.getElementById("loader");
+      const frame = document.getElementById("diagram-frame");
+      let viewerUrl = "";
+      try {
+        const res = await fetch("Howard_AI_Architecture_Stack.drawio");
+        if (!res.ok) throw new Error(res.statusText);
+        const xml = await res.text();
+        viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=0#R${encodeURIComponent(xml)}`;
+      } catch (e) {
+        viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=0#U${encodeURIComponent(RAW_URL)}`;
+      }
+      frame.onload = () => loader.classList.add("hidden");
+      frame.src = viewerUrl;
+    });
+  </script>
+</body>
+</html>
