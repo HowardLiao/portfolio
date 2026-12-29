@@ -2,7 +2,7 @@
   {
     "id": "VER-001",
     "subjectName": "廖倫豪 博士",
-    "claim": "朝陽科技大學 資訊科技管理博士學位 (2014.10)",
+    "claim": "資訊科技管理博士 資訊科技管理博士學位 (2014.10)",
     "claimType": "學歷與學位",
     "result": "confirmed",
     "evidenceSourceIds": [
@@ -65,13 +65,13 @@
   {
     "id": "VER-005",
     "subjectName": "廖倫豪 博士",
-    "claim": "財團法人康善基金會 董事兼資訊長 (CIO) CSR 數位公益",
+    "claim": "財團法人公益基金會 董事兼資訊長 (CIO) CSR 數位公益",
     "claimType": "社會責任",
     "result": "confirmed",
     "evidenceSourceIds": [
       "SRC-011"
     ],
-    "verificationMethod": "康善基金會官方網站董事組織架構與公益活動紀錄查證。",
+    "verificationMethod": "公益基金會官方網站董事組織架構與公益活動紀錄查證。",
     "conflictNotes": "無衝突。",
     "reviewerNotes": "公益受聘董事確認無誤。",
     "verifiedAt": "2026-08-14T12:00:00Z",

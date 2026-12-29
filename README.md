@@ -22,7 +22,7 @@
 2. **8 Dedicated Navigation Modules**:
    - 📊 **Dashboard (首頁儀表板)**: Bento Grid KPI Panel (+55% AI Eff, -30% FinOps, +15% Yield, 100% Zero Outage) & 4 Animated Dynamic SVG Visualizations.
    - ⏳ **Timeline (職涯時間軸)**: 20+ verified milestones with multi-criteria filtering, search, and detail evidence modals.
-   - 🎓 **Education & Research (學歷與研究)**: Ph.D. in IT Management (Chaoyang Tech, 2014.10, NCL Archive), Springer SCI Journal Publication, Trilingual Tourism APP Paper, and National Library Advisor ID (`106IKTC0183002`).
+   - 🎓 **Education & Research (學歷與研究)**: Ph.D. in IT Management (, 2014.10, NCL Archive), Springer SCI Journal Publication, Trilingual Tourism APP Paper, and National Library Advisor ID (`106IKTC0183002`).
    - 🏢 **Experience (工作與專案)**: 20+ years of multinational C-Level executive leadership.
    - 🎤 **Speeches & Media (演講與媒體)**: CIO Taiwan Cover Feature, Google Cloud APAC Customer Success Story Video, iThome Tech Feature, and MongoDB.local Keynote.
    - 💡 **Proposals (專案建議書)**: ServiceAgent Enterprise AI Platform Blueprint & ChatGPT Enterprise Adoption Roadmap.

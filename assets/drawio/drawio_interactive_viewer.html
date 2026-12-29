@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+<meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Howard AI Architecture Stack (HAAS) — Draw.io 互動向量檢視器</title>
@@ -127,19 +128,19 @@
   </div>
   <script>
     const RAW_URL = "https://raw.githubusercontent.com/HowardLiao/portfolio/main/assets/drawio/Howard_AI_Architecture_Stack.drawio";
-    window.addEventListener("DOMContentLoaded", async () => {
+    window.addEventListener("DOMContentLoaded", async  => {
       const loader = document.getElementById("loader");
       const frame = document.getElementById("diagram-frame");
       let viewerUrl = "";
       try {
         const res = await fetch("Howard_AI_Architecture_Stack.drawio");
         if (!res.ok) throw new Error(res.statusText);
-        const xml = await res.text();
+        const xml = await res.text;
         viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=0#R${encodeURIComponent(xml)}`;
       } catch (e) {
         viewerUrl = `https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&dark=0#U${encodeURIComponent(RAW_URL)}`;
       }
-      frame.onload = () => loader.classList.add("hidden");
+      frame.onload =  => loader.classList.add("hidden");
       frame.src = viewerUrl;
     });
   </script>

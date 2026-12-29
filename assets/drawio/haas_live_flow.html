@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Howard AI Architecture Stack (HAAS) — Live Flowing Architecture</title>
@@ -575,7 +576,7 @@
 </div>
 
 <script>
-(function () {
+(function  {
   var params = new URLSearchParams(window.location.search);
   if (params.get("embed") === "1" || window.self !== window.top) {
     document.body.classList.add("embed-mode");
@@ -606,7 +607,7 @@
   var postH = function (force) {
     if (window.self === window.top) return;
     var el = card || document.body;
-    var h = Math.ceil(el.getBoundingClientRect().height);
+    var h = Math.ceil(el.getBoundingClientRect.height);
     if (h > 150 && (force || Math.abs(h - lastSentH) >= 2)) {
       lastSentH = h;
       window.parent.postMessage({ type: "haas-resize", height: h }, "*");
@@ -614,28 +615,28 @@
   };
 
   pills.forEach(function (btn) {
-    btn.addEventListener("click", function () {
+    btn.addEventListener("click", function  {
       var target = btn.getAttribute("data-target");
       card.setAttribute("data-sim", target);
       pills.forEach(function (b) { b.classList.toggle("active", b === btn); });
       if (messages[target]) msgEl.innerHTML = messages[target];
-      requestAnimationFrame(function () { postH(false); });
+      requestAnimationFrame(function  { postH(false); });
     });
   });
 
   var paused = false;
-  btnPause.addEventListener("click", function () {
+  btnPause.addEventListener("click", function  {
     paused = !paused;
     card.classList.toggle("is-paused", paused);
     btnPause.textContent = paused ? "▶ 播放" : "⏸ 暫停";
     try {
-      if (paused && svg.pauseAnimations) svg.pauseAnimations();
-      if (!paused && svg.unpauseAnimations) svg.unpauseAnimations();
+      if (paused && svg.pauseAnimations) svg.pauseAnimations;
+      if (!paused && svg.unpauseAnimations) svg.unpauseAnimations;
     } catch (e) {}
   });
 
   var fast = false;
-  btnSpeed.addEventListener("click", function () {
+  btnSpeed.addEventListener("click", function  {
     fast = !fast;
     var factor = fast ? 0.55 : 1.0;
     document.documentElement.style.setProperty("--flow-dur", fast ? "0.75s" : "1.4s");
@@ -646,22 +647,22 @@
   });
 
   if (window.self !== window.top) {
-    window.addEventListener("load", function () { postH(true); });
-    window.addEventListener("resize", function () { postH(false); });
+    window.addEventListener("load", function  { postH(true); });
+    window.addEventListener("resize", function  { postH(false); });
     window.addEventListener("message", function (ev) {
       if (ev.data && ev.data.type === "haas-request-height") postH(true);
     });
     if (window.ResizeObserver && card) {
-      new ResizeObserver(function () { postH(false); }).observe(card);
+      new ResizeObserver(function  { postH(false); }).observe(card);
     }
     var bgImg = svg.querySelector("image");
-    if (bgImg) bgImg.addEventListener("load", function () { postH(true); });
-    requestAnimationFrame(function () { postH(true); });
-    setTimeout(function () { postH(true); }, 180);
-    setTimeout(function () { postH(true); }, 650);
-    setTimeout(function () { postH(true); }, 1400);
+    if (bgImg) bgImg.addEventListener("load", function  { postH(true); });
+    requestAnimationFrame(function  { postH(true); });
+    setTimeout(function  { postH(true); }, 180);
+    setTimeout(function  { postH(true); }, 650);
+    setTimeout(function  { postH(true); }, 1400);
   }
-})();
+});
 </script>
 </body>
 </html>

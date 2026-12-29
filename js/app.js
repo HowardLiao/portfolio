@@ -4,7 +4,7 @@
  * First-Person Narrative ("我") & Anonymous Group Title
  */
 
-(function() {
+(function {
   'use strict';
 
   // Application State
@@ -193,7 +193,7 @@
 
   function getLangField(obj, fieldBase) {
     if (!obj) return '';
-    const langKey = state.currentLang.charAt(0).toUpperCase() + state.currentLang.slice(1);
+    const langKey = state.currentLang.charAt(0).toUpperCase + state.currentLang.slice(1);
     const localizedKey = fieldBase + langKey;
     if (obj[localizedKey]) return obj[localizedKey];
     if (obj[fieldBase + 'Zh']) return obj[fieldBase + 'Zh'];
@@ -201,13 +201,13 @@
     return '';
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-    loadData();
-    setupEventListeners();
+  document.addEventListener('DOMContentLoaded',  => {
+    initTheme;
+    loadData;
+    setupEventListeners;
   });
 
-  function initTheme() {
+  function initTheme {
     if (state.theme === 'light') {
       document.body.classList.add('light-mode');
     } else {
@@ -215,7 +215,7 @@
     }
   }
 
-  async function loadData() {
+  async function loadData {
     try {
       const [profileRes, timelineRes, sourcesRes, inventoryRes, vlogRes] = await Promise.all([
         fetch('data/profile.json'),
@@ -226,11 +226,11 @@
       ]);
 
       if (profileRes.ok && timelineRes.ok && sourcesRes.ok && inventoryRes.ok && vlogRes.ok) {
-        state.profile = await profileRes.json();
-        state.timeline = await timelineRes.json();
-        state.sources = await sourcesRes.json();
-        state.inventory = await inventoryRes.json();
-        state.verificationLog = await vlogRes.json();
+        state.profile = await profileRes.json;
+        state.timeline = await timelineRes.json;
+        state.sources = await sourcesRes.json;
+        state.inventory = await inventoryRes.json;
+        state.verificationLog = await vlogRes.json;
       } else {
         throw new Error('HTTP Fetch failed, using embedded DOM JSON script tags');
       }
@@ -243,36 +243,36 @@
       state.verificationLog = JSON.parse(document.getElementById('data-verification-log').textContent);
     }
 
-    renderAllViews();
+    renderAllViews;
   }
 
-  function setupEventListeners() {
+  function setupEventListeners {
     document.querySelectorAll('.nav-tab-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         switchTab(e.currentTarget.dataset.tab);
       });
     });
 
-    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+    document.getElementById('theme-toggle-btn').addEventListener('click',  => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       localStorage.setItem('hl_theme', state.theme);
-      initTheme();
+      initTheme;
     });
 
-    document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+    document.getElementById('lang-toggle-btn').addEventListener('click',  => {
       const langs = ['zh', 'en', 'jp'];
       const nextIdx = (langs.indexOf(state.currentLang) + 1) % langs.length;
       state.currentLang = langs[nextIdx];
-      document.getElementById('lang-label').textContent = state.currentLang.toUpperCase();
-      renderAllViews();
+      document.getElementById('lang-label').textContent = state.currentLang.toUpperCase;
+      renderAllViews;
     });
 
     document.getElementById('header-search-input').addEventListener('input', (e) => {
-      state.filters.search = e.target.value.toLowerCase().trim();
+      state.filters.search = e.target.value.toLowerCase.trim;
       if (state.currentTab !== 'timeline') {
         switchTab('timeline');
       } else {
-        renderTimelineView();
+        renderTimelineView;
       }
     });
 
@@ -280,12 +280,12 @@
     
     const btnWord = document.getElementById('btn-download-word-resume');
     if (btnWord) {
-      btnWord.addEventListener('click', () => {
+      btnWord.addEventListener('click',  => {
         const link = document.createElement('a');
         link.href = 'assets/廖倫豪_博士_高階履歷_Gemini生成版.docx';
         link.download = '廖倫豪_博士_高階履歷_Gemini生成版.docx';
         document.body.appendChild(link);
-        link.click();
+        link.click;
         document.body.removeChild(link);
       });
     }
@@ -316,19 +316,19 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function renderAllViews() {
-    renderHeaderUI();
-    renderDashboardView();
-    renderTimelineView();
-    renderEducationView();
-    renderExperienceView();
-    renderMediaView();
-    renderProposalView();
-    renderPortfolioView();
-    renderSourcesView();
+  function renderAllViews {
+    renderHeaderUI;
+    renderDashboardView;
+    renderTimelineView;
+    renderEducationView;
+    renderExperienceView;
+    renderMediaView;
+    renderProposalView;
+    renderPortfolioView;
+    renderSourcesView;
   }
 
-  function renderHeaderUI() {
+  function renderHeaderUI {
     const t = i18n[state.currentLang];
     document.title = t.siteTitle;
     document.getElementById('btn-copy-cover-letter').textContent = t.coverLetterBtn;
@@ -347,7 +347,7 @@
   }
 
   // Dashboard View
-  function renderDashboardView() {
+  function renderDashboardView {
     const t = i18n[state.currentLang];
     const page = document.getElementById('page-dashboard');
     if (!page || !state.profile) return;
@@ -473,21 +473,21 @@
       </div>
     `;
 
-    renderSVGYearlyDistribution();
-    renderSVGTechRadar();
-    renderSVGVerificationDonut();
-    renderSVGSourceBreakdown();
+    renderSVGYearlyDistribution;
+    renderSVGTechRadar;
+    renderSVGVerificationDonut;
+    renderSVGSourceBreakdown;
   }
 
   window.filterByStatus = function(status) {
     state.filters.status = status;
     if (status === 'excluded') state.filters.showExcluded = true;
     switchTab('timeline');
-    renderTimelineView();
+    renderTimelineView;
   };
 
   // Chart 1: Yearly Event Distribution
-  function renderSVGYearlyDistribution() {
+  function renderSVGYearlyDistribution {
     const container = document.getElementById('svg-yearly-distribution');
     if (!container) return;
 
@@ -519,7 +519,7 @@
             <rect x="${x}" y="${currY}" width="${widthX}" height="${segH}" fill="${colors[cat]}" rx="3" opacity="0.88" 
                   class="chart-bar-seg year-bar-${d.year} cat-bar-${cat}" 
                   onmouseover="window.showBarTooltip(event, '${d.year}', '${cat}', ${count})"
-                  onmouseout="window.hideChartTooltip()"
+                  onmouseout="window.hideChartTooltip"
                   onclick="window.filterByYear('${d.year}')" 
                   style="cursor:pointer; color:${colors[cat]};">
             </rect>
@@ -592,7 +592,7 @@
     tooltip.style.top = (evt.offsetY - 40) + 'px';
   };
 
-  window.hideChartTooltip = function() {
+  window.hideChartTooltip = function {
     const tooltip = document.getElementById('chart-floating-tooltip');
     if (tooltip) tooltip.style.display = 'none';
   };
@@ -600,11 +600,11 @@
   window.filterByYear = function(yr) {
     state.filters.year = yr;
     switchTab('timeline');
-    renderTimelineView();
+    renderTimelineView;
   };
 
   // Chart 2: Tech Radar / Network
-  function renderSVGTechRadar() {
+  function renderSVGTechRadar {
     const container = document.getElementById('svg-tech-radar');
     if (!container) return;
 
@@ -720,7 +720,7 @@
       'AWS/GCP/Azure': '精通跨國 AWS / GCP / Azure 三大公有雲整合，FinOps 雲端架構費用最佳化。',
       'Kubernetes GKE': '主導 GKE 跨六朵雲容器部署，自動擴縮容與高可用設計。',
       'Terraform IaC': '基礎設施即程式碼 (IaC)，實現全自動化無縫跨區部署。',
-      'Zero Outage': '隆中網絡及跨國手遊平台實戰，創下 Zero Outage 零停機紀錄。',
+      'Zero Outage': '上市櫃網路平台集團及跨國手遊平台實戰，創下 Zero Outage 零停機紀錄。',
       'ISO 27001': '持有 ISO 27001 資安主任稽核員認證，建置企業 ISMS 與 DevSecOps。',
       'ISO 42001 AI': '持有 ISO 42001 (AIMS) AI 治理主任稽核員認證，規範企業級 AI 應用。',
       'Zero Trust': '以身份為中心，導入 IAM/MFA/SSO 零信任資安架構，減少 30% 資安風險。',
@@ -742,13 +742,13 @@
     tBody.textContent = detailsMap[title] || `具備 20+ 年跨國高管實戰落地經驗之核心技能。`;
     box.style.display = 'block';
 
-    setTimeout(() => {
+    setTimeout( => {
       box.style.display = 'none';
     }, 4500);
   };
 
   // Chart 3: Verification Breakdown Donut
-  function renderSVGVerificationDonut() {
+  function renderSVGVerificationDonut {
     const container = document.getElementById('svg-verification-donut');
     if (!container) return;
 
@@ -828,7 +828,7 @@
   };
 
   // Chart 4: Source Pipeline Distribution
-  function renderSVGSourceBreakdown() {
+  function renderSVGSourceBreakdown {
     const container = document.getElementById('svg-source-breakdown');
     if (!container) return;
 
@@ -892,7 +892,7 @@
   };
 
   // Timeline View
-  function renderTimelineView() {
+  function renderTimelineView {
     const t = i18n[state.currentLang];
     const page = document.getElementById('page-timeline');
     if (!page) return;
@@ -905,11 +905,11 @@
 
       if (state.filters.search) {
         const q = state.filters.search;
-        const title = getLangField(item, 'title').toLowerCase();
-        const org = getLangField(item, 'organization').toLowerCase();
-        const role = getLangField(item, 'role').toLowerCase();
-        const summary = getLangField(item, 'summary').toLowerCase();
-        const matchSkills = item.skills.some(s => s.toLowerCase().includes(q));
+        const title = getLangField(item, 'title').toLowerCase;
+        const org = getLangField(item, 'organization').toLowerCase;
+        const role = getLangField(item, 'role').toLowerCase;
+        const summary = getLangField(item, 'summary').toLowerCase;
+        const matchSkills = item.skills.some(s => s.toLowerCase.includes(q));
         if (!title.includes(q) && !org.includes(q) && !role.includes(q) && !summary.includes(q) && !matchSkills) {
           return false;
         }
@@ -1000,28 +1000,28 @@
 
     document.getElementById('timeline-sort-select').addEventListener('change', (e) => {
       state.filters.sort = e.target.value;
-      renderTimelineView();
+      renderTimelineView;
     });
     document.getElementById('timeline-cat-select').addEventListener('change', (e) => {
       state.filters.category = e.target.value;
-      renderTimelineView();
+      renderTimelineView;
     });
     document.getElementById('timeline-status-select').addEventListener('change', (e) => {
       state.filters.status = e.target.value;
-      renderTimelineView();
+      renderTimelineView;
     });
     document.getElementById('show-excluded-checkbox').addEventListener('change', (e) => {
       state.filters.showExcluded = e.target.checked;
-      renderTimelineView();
+      renderTimelineView;
     });
-    document.getElementById('btn-clear-filters').addEventListener('click', () => {
+    document.getElementById('btn-clear-filters').addEventListener('click',  => {
       state.filters = { search: '', sort: 'desc', category: 'all', org: 'all', tag: 'all', status: 'all', confidence: 'all', showExcluded: false, year: 'all' };
-      renderTimelineView();
+      renderTimelineView;
     });
   }
 
   // Education View
-  function renderEducationView() {
+  function renderEducationView {
     const t = i18n[state.currentLang];
     const page = document.getElementById('page-education');
     if (!page) return;
@@ -1052,7 +1052,7 @@
   }
 
   // Experience View
-  function renderExperienceView() {
+  function renderExperienceView {
     const t = i18n[state.currentLang];
     const page = document.getElementById('page-experience');
     if (!page) return;
@@ -1088,7 +1088,7 @@
   }
 
   // Media View
-  function renderMediaView() {
+  function renderMediaView {
     const t = i18n[state.currentLang];
     const page = document.getElementById('page-media');
     if (!page) return;
@@ -1105,7 +1105,7 @@
           <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); background:#000;">
             <iframe style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" 
                     src="https://www.youtube-nocookie.com/embed/_kTZSZ_0lNE" 
-                    title="Google Cloud GameSparcs Case Study" 
+                    title="Google Cloud 線上遊戲平台集團 Case Study" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                     allowfullscreen></iframe>
           </div>
@@ -1276,7 +1276,7 @@
     }
   };
 
-  function renderProposalView() {
+  function renderProposalView {
     const page = document.getElementById('page-proposal');
     if (!page) return;
 
@@ -2550,7 +2550,7 @@
         if (el) {
           if (secId === sectionKey) {
             el.style.display = 'block';
-            const offset = el.getBoundingClientRect().top + window.pageYOffset - 140;
+            const offset = el.getBoundingClientRect.top + window.pageYOffset - 140;
             window.scrollTo({ top: offset, behavior: 'smooth' });
           } else {
             el.style.display = 'none';
@@ -2565,7 +2565,7 @@
 // ==========================================
   // Dedicated Tab: Local Verified Portfolio Gallery (本機作品集)
   // ==========================================
-  function renderPortfolioView() {
+  function renderPortfolioView {
     const page = document.getElementById('page-portfolio');
     if (!page) return;
 
@@ -2659,12 +2659,12 @@
   };
 
   window.filterPortfolioSearch = function(query) {
-    const q = query.toLowerCase().trim();
+    const q = query.toLowerCase.trim;
     const inventory = state.inventory || [];
     const filtered = inventory.filter(x => 
-      x.fileName.toLowerCase().includes(q) || 
-      (x.fileCategory && x.fileCategory.toLowerCase().includes(q)) ||
-      (x.extractedTextSummary && x.extractedTextSummary.toLowerCase().includes(q))
+      x.fileName.toLowerCase.includes(q) || 
+      (x.fileCategory && x.fileCategory.toLowerCase.includes(q)) ||
+      (x.extractedTextSummary && x.extractedTextSummary.toLowerCase.includes(q))
     );
     const grid = document.getElementById('portfolio-gallery-grid');
     if (grid) grid.innerHTML = renderGalleryCards(filtered);
@@ -2674,7 +2674,7 @@
   // ==========================================
   // Dedicated Tab: Sources & Verification Audit (來源與查證)
   // ==========================================
-  function renderSourcesView() {
+  function renderSourcesView {
     const page = document.getElementById('page-sources');
     if (!page) return;
 
@@ -2747,7 +2747,7 @@
             🛡️ 人物身分消歧 (Identity Disambiguation) 與資料保護規範聲明
           </div>
           <div style="font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
-            1. <strong>唯一身分鑑別</strong>：本檔案庫所載之「廖倫豪 博士 (Howard Liao, Ph.D.)」專指畢業於朝陽科技大學資訊科技管理研究所（指導教授：李朱慧 博士，國圖論文專屬 ID 106IKTC0183002），曾任隆中網絡 IT Director 與跨國集團資訊長之資深高管。<br>
+            1. <strong>唯一身分鑑別</strong>：本檔案庫所載之「廖倫豪 博士 (Howard Liao, Ph.D.)」專指畢業於資訊科技管理博士資訊科技管理研究所（指導教授：李朱慧 博士，國圖論文專屬 ID 106IKTC0183002），曾任上市櫃網路平台集團 IT Director 與跨國集團資訊長之資深高管。<br>
             2. <strong>同名同姓排除</strong>：嚴格排除同名之臺灣高等檢察署檢察官、臨床專任醫師、政治人物及非資訊工程領域人員之公開資訊，絕無身分混淆。<br>
             3. <strong>去識別化與商業保密</strong>：本作品集已落實嚴格商業秘密保護，去識別化所有歷史/現任機構敏感資訊與個資，僅展現可公開驗證之技術架構、方法論與量化成果。
           </div>
@@ -2818,16 +2818,16 @@
   };
 
   window.filterSourcesSearch = function(query) {
-    const q = query.toLowerCase().trim();
+    const q = query.toLowerCase.trim;
     const sources = state.sources || [];
     const filtered = sources.filter(x => 
-      x.title.toLowerCase().includes(q) || 
-      x.publisher.toLowerCase().includes(q) ||
-      x.excerpt.toLowerCase().includes(q) ||
-      x.sourceType.toLowerCase().includes(q)
+      x.title.toLowerCase.includes(q) || 
+      x.publisher.toLowerCase.includes(q) ||
+      x.excerpt.toLowerCase.includes(q) ||
+      x.sourceType.toLowerCase.includes(q)
     );
     const container = document.getElementById('sources-cards-container');
     if (container) container.innerHTML = renderSourcesCards(filtered);
   };
 
-})();
+});
